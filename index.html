@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دفتر الطلبات</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%237a2e3a'/%3E%3Cpath d='M10 11h12M10 17h12M10 23h8' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="screen">
+    <header class="masthead">
+      <h1>دفتر الطلبات</h1>
+      <span id="todayDate"></span>
+    </header>
+
+    <dl class="stats">
+      <div><dt>طلبات اليوم</dt><dd id="statToday"></dd></div>
+      <div><dt>قيد التجهيز</dt><dd id="statPreparing"></dd></div>
+      <div><dt>جاهز</dt><dd id="statReady"></dd></div>
+      <div><dt>تم التسليم</dt><dd id="statDelivered"></dd></div>
+      <div class="stat-sales"><dt>إجمالي المبيعات</dt><dd id="statSales"></dd><dd class="stat-note">كل الطلبات غير الملغاة</dd></div>
+    </dl>
+
+    <main class="layout">
+      <section class="sheet">
+        <h2>طلب جديد</h2>
+        <form id="orderForm" novalidate>
+          <label for="clientName">اسم العميل</label>
+          <input id="clientName" maxlength="40" autocomplete="off">
+
+          <label for="clientPhone">رقم الجوال</label>
+          <input id="clientPhone" inputmode="tel" maxlength="14" autocomplete="off" placeholder="مثال: 0500000000">
+
+          <label for="itemName">الصنف</label>
+          <input id="itemName" maxlength="50" autocomplete="off" placeholder="مثال: معمول تمر، علبة كيلو">
+
+          <div class="pair">
+            <div>
+              <label for="quantity">الكمية</label>
+              <input id="quantity" inputmode="numeric" value="1" maxlength="4">
+            </div>
+            <div>
+              <label for="unitPrice">سعر الوحدة (ر.س)</label>
+              <input id="unitPrice" inputmode="decimal" maxlength="9">
+            </div>
+          </div>
+
+          <label for="orderNotes">ملاحظات</label>
+          <textarea id="orderNotes" rows="2" maxlength="150"></textarea>
+
+          <p class="live-total">الإجمالي: <output id="liveTotal"></output></p>
+          <p class="form-error" id="orderError" role="alert"></p>
+          <button type="submit" class="primary">حفظ الطلب</button>
+          <p class="saved" id="savedMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="sheet">
+        <h2>الطلبات</h2>
+        <div class="toolbar">
+          <input id="searchBox" type="search" placeholder="ابحث بالاسم أو الجوال أو رقم الطلب" aria-label="بحث في الطلبات">
+          <select id="statusFilter" aria-label="تصفية حسب الحالة"></select>
+        </div>
+        <ol class="order-list" id="orderList"></ol>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="deleteDialog">
+    <p id="deleteText"></p>
+    <form method="dialog">
+      <button value="yes" class="danger">حذف الطلب</button>
+      <button value="no" autofocus>تراجع</button>
+    </form>
+  </dialog>
+
+  <article id="invoice" aria-hidden="true"></article>
+
+  <script src="app.js"></script>
+</body>
+</html>
