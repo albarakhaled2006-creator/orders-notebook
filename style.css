@@ -138,3 +138,11 @@ dialog form { display: flex; gap: 8px; margin-top: 14px; }
   #invoice .invoice-total { font-size: 1.2rem; font-weight: 700; }
   @page { margin: 18mm; }
 }
+
+/* تحسينات اللمس على الجوال */
+@media (max-width: 560px) {
+  input:not([type="radio"]), select, textarea { font-size: 16px; min-height: 44px; }
+  button, .button { min-height: 44px; }
+  .order-bottom select, .order-buttons { width: 100%; }
+  .order-buttons button { flex: 1; }
+}
